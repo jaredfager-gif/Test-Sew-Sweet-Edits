@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sew Sweet Minky — Impossibly Soft Blankets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink:#fce8ef;--pink-mid:#f9d6e4;--pink-deep:#e8a0bb;
+      --lavender:#ede4f9;--lavender-deep:#c9b6f0;
+      --mint:#e4f4ef;--mint-deep:#a8d9c8;
+      --white:#ffffff;--cream:#fff6f8;
+      --text:#1a1a1a;--text-mid:#5a5a5a;--text-light:#8a8a8a;
+      --hero-gradient:linear-gradient(100deg,#fce8ef 40%,#ffffff 63%,#ede4f9 79%);
+      --ff-display:'Fraunces',Georgia,serif;--ff-body:'Open Sans',sans-serif;
+      --transition:0.28s ease;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--ff-body);font-size:17px;font-weight:400;line-height:1.7;letter-spacing:.025em;color:var(--text);background:var(--white);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    button{font-family:inherit;cursor:pointer}
+
+    #splash{position:fixed;inset:0;background:var(--white);display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:9999;transition:opacity .7s ease,visibility .7s ease}
+    #splash.hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .splash-wordmark{font-family:var(--ff-display);font-size:2.2rem;font-weight:400;color:var(--text);opacity:0;animation:fadeIn .9s ease forwards .4s}
+    .splash-sub{font-family:var(--ff-body);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--text-light);margin-top:10px;opacity:0;animation:fadeIn .9s ease forwards .9s}
+    .splash-bar{width:0;height:1.5px;background:linear-gradient(90deg,var(--pink-deep),var(--lavender-deep));margin-top:28px;animation:barGrow 1s ease forwards 1.2s}
+    @keyframes fadeIn{to{opacity:1}}
+    @keyframes barGrow{to{width:120px}}
+
+    .ann-bar{background:var(--pink);text-align:center;padding:9px 24px;font-size:13px;letter-spacing:.06em;color:var(--text-mid)}
+    .ann-bar a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+
+    .site-header{position:sticky;top:0;z-index:200;transition:background var(--transition),box-shadow var(--transition);background:transparent}
+    .site-header.scrolled{background:var(--white);box-shadow:0 1px 0 rgba(0,0,0,.07)}
+    .header-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px;max-width:1440px;margin:0 auto;padding:0 52px}
+    .header-logo{font-family:var(--ff-display);font-size:1.45rem;font-weight:400;color:var(--text);white-space:nowrap}
+    .header-nav{display:flex;gap:44px;list-style:none}
+    .header-nav a{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;position:relative;padding-bottom:3px}
+    .header-nav a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--text);transition:width var(--transition)}
+    .header-nav a:hover::after{width:100%}
+    .header-actions{display:flex;justify-content:flex-end;align-items:center;gap:18px}
+    .icon-btn{background:none;border:none;padding:5px;color:var(--text);display:flex;align-items:center;position:relative;transition:opacity var(--transition)}
+    .icon-btn:hover{opacity:.6}
+    .icon-btn svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .cart-badge{position:absolute;top:-2px;right:-5px;background:var(--text);color:var(--white);font-size:9px;font-weight:700;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(0);transition:opacity .2s,transform .2s}
+    .cart-badge.show{opacity:1;transform:scale(1)}
+
+    .hero{background:var(--hero-gradient);min-height:88vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:80px 52px}
+    .hero-inner{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:72px;max-width:1440px;margin:0 auto;width:100%}
+    .hero-eyebrow{display:inline-block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-mid);margin-bottom:22px}
+    .hero-headline{font-family:var(--ff-display);font-size:clamp(2.6rem,4.5vw,4rem);font-weight:400;line-height:1.06;color:var(--text);margin-bottom:26px}
+    .hero-headline em{font-style:italic;color:#b0608a}
+    .hero-body{font-size:17px;color:var(--text-mid);max-width:400px;margin-bottom:44px;line-height:1.75}
+    .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+
+    .btn{display:inline-flex;align-items:center;font-family:var(--ff-body);font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;padding:15px 34px;border-radius:0;border:2px solid var(--text);transition:background var(--transition),color var(--transition);white-space:nowrap}
+    .btn-dark{background:var(--text);color:var(--white)}
+    .btn-dark:hover{background:#3a3a3a;border-color:#3a3a3a}
+    .btn-ghost{background:transparent;color:var(--text)}
+    .btn-ghost:hover{background:var(--text);color:var(--white)}
+
+    .hero-visual{display:flex;align-items:center;justify-content:center;position:relative}
+    .blob-wrap{position:relative;width:min(480px,100%);aspect-ratio:1}
+    .blob-bg{position:absolute;inset:0;background:linear-gradient(135deg,#f9d6e4 0%,#ede4f9 55%,#e4f4ef 100%);border-radius:60% 40% 50% 50%/55% 45% 55% 45%;animation:morphBlob 9s ease-in-out infinite}
+    .blob-mid{position:absolute;inset:14%;background:linear-gradient(150deg,rgba(255,255,255,.85) 0%,rgba(252,232,239,.5) 100%);border-radius:55% 45% 60% 40%/60% 50% 50% 40%;animation:morphBlob 9s ease-in-out infinite reverse;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px}
+    .blob-label{font-family:var(--ff-display);font-size:1.25rem;font-style:italic;color:rgba(26,26,26,.5);text-align:center}
+    .blob-line{width:44px;height:1.5px;background:linear-gradient(90deg,var(--pink-deep),var(--lavender-deep))}
+    @keyframes morphBlob{0%,100%{border-radius:60% 40% 50% 50%/55% 45% 55% 45%}33%{border-radius:50% 50% 65% 35%/40% 65% 35% 60%}66%{border-radius:40% 60% 35% 65%/55% 35% 65% 45%}}
+    .float-tag{position:absolute;background:var(--white);padding:10px 18px;font-size:12.5px;box-shadow:0 8px 28px rgba(0,0,0,.09);display:flex;align-items:center;gap:9px}
+    .float-tag:nth-child(2){bottom:12%;left:-24px}
+    .float-tag:nth-child(3){top:10%;right:-16px}
+    .float-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--pink-deep),var(--lavender-deep));flex-shrink:0}
+
+    .container{max-width:1440px;margin:0 auto;padding:0 52px}
+    .section-eyebrow{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-light);margin-bottom:12px}
+    .section-heading{font-family:var(--ff-display);font-size:clamp(1.9rem,3vw,2.7rem);font-weight:400;line-height:1.1;color:var(--text)}
+    .section-row{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+    .view-all{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;border-bottom:1.5px solid var(--text);padding-bottom:2px;transition:opacity var(--transition)}
+    .view-all:hover{opacity:.5}
+
+    .products-section{padding:104px 0}
+    .carousel-wrapper{position:relative}
+    .products-carousel{display:flex;gap:28px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:8px;cursor:grab}
+    .products-carousel:active{cursor:grabbing}
+    .products-carousel::-webkit-scrollbar{display:none}
+    .product-card{flex:0 0 calc(25% - 21px);min-width:260px;cursor:pointer;transition:transform var(--transition)}
+    .product-card:hover{transform:translateY(-5px)}
+    .product-img-wrap{position:relative;aspect-ratio:1;overflow:hidden;margin-bottom:18px}
+    .product-img{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--ff-display);font-size:1rem;font-style:italic;color:rgba(26,26,26,.32);transition:transform .5s ease}
+    .product-card:hover .product-img{transform:scale(1.05)}
+    .product-overlay{position:absolute;inset:0;background:rgba(255,255,255,.87);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .22s ease}
+    .product-card:hover .product-overlay{opacity:1}
+    .quick-add{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:12px 26px;background:var(--text);color:var(--white);border:none;border-radius:0;transition:background .2s}
+    .quick-add:hover{background:#3a3a3a}
+    .product-name{font-family:var(--ff-display);font-size:1.1rem;font-weight:400;line-height:1.3;margin-bottom:5px}
+    .product-price{font-size:14.5px;color:var(--text-mid)}
+    .carousel-btn{position:absolute;top:42%;transform:translateY(-50%);z-index:10;width:44px;height:44px;background:var(--white);border:1.5px solid rgba(0,0,0,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.1);transition:background var(--transition),opacity var(--transition);cursor:pointer}
+    .carousel-btn:hover{background:var(--pink)}
+    .carousel-btn.disabled{opacity:.25;pointer-events:none}
+    .carousel-btn svg{width:18px;height:18px;stroke:var(--text);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .carousel-btn-prev{left:-22px}
+    .carousel-btn-next{right:-22px}
+
+    .story-section{padding:104px 0;background:var(--pink)}
+    .story-inner{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center}
+    .story-img{aspect-ratio:4/5;background:linear-gradient(150deg,#f9d6e4 0%,#ede4f9 55%,#e4f4ef 100%);display:flex;align-items:center;justify-content:center;font-family:var(--ff-display);font-style:italic;font-size:1.1rem;color:rgba(26,26,26,.3)}
+    .story-body-text{color:var(--text-mid);margin-bottom:18px;line-height:1.85}
+
+    .testimonials-section{padding:104px 0}
+    .testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+    .t-card{padding:44px 38px}
+    .t-card:nth-child(1){background:var(--pink)}
+    .t-card:nth-child(2){background:var(--lavender)}
+    .t-card:nth-child(3){background:var(--mint)}
+    .stars{display:flex;gap:3px;margin-bottom:22px}
+    .stars span{color:#e095b0;font-size:15px}
+    .t-quote{font-family:var(--ff-display);font-size:1.13rem;font-style:italic;line-height:1.65;color:var(--text);margin-bottom:22px}
+    .t-author{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-light)}
+
+    .email-section{background:var(--lavender);padding:108px 52px;text-align:center}
+    .email-section .section-heading{margin-bottom:10px}
+    .email-sub{color:var(--text-mid);margin-bottom:44px;font-size:16px}
+    .email-form{display:flex;max-width:460px;margin:0 auto}
+    .email-input{flex:1;padding:15px 20px;font-family:var(--ff-body);font-size:15px;border:2px solid var(--text);border-right:none;border-radius:0;background:var(--white);color:var(--text);outline:none;transition:border-color var(--transition)}
+    .email-input::placeholder{color:var(--text-light)}
+    .email-input:focus{border-color:#b0608a}
+    .email-submit{font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;padding:15px 26px;background:var(--text);color:var(--white);border:2px solid var(--text);border-radius:0;white-space:nowrap;transition:background .2s}
+    .email-submit:hover{background:#3a3a3a}
+    .email-note{margin-top:14px;font-size:12.5px;color:var(--text-light)}
+
+    footer{background:var(--cream);border-top:1px solid rgba(0,0,0,.06);padding:84px 52px 44px}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:64px;max-width:1440px;margin:0 auto;padding-bottom:60px;border-bottom:1px solid rgba(0,0,0,.06)}
+    .footer-brand-logo{font-family:var(--ff-display);font-size:1.55rem;font-weight:400;display:block;margin-bottom:14px}
+    .footer-tagline{font-size:14.5px;color:var(--text-mid);line-height:1.65;margin-bottom:28px;max-width:220px}
+    .social-row{display:flex;gap:10px}
+    .social-btn{width:36px;height:36px;border:1.5px solid rgba(0,0,0,.14);background:none;display:flex;align-items:center;justify-content:center;transition:background var(--transition),border-color var(--transition)}
+    .social-btn:hover{background:var(--pink);border-color:var(--pink-deep)}
+    .social-btn svg{width:15px;height:15px;stroke:var(--text);stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .footer-col-heading{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--text);margin-bottom:22px}
+    .footer-links{list-style:none}
+    .footer-links li{margin-bottom:11px}
+    .footer-links a{font-size:14.5px;color:var(--text-mid);transition:color var(--transition)}
+    .footer-links a:hover{color:var(--text)}
+    .footer-bottom{display:flex;justify-content:space-between;align-items:center;max-width:1440px;margin:0 auto;padding-top:30px;font-size:12.5px;color:var(--text-light)}
+
+    .fade-up{opacity:0;transform:translateY(30px);transition:opacity .65s ease,transform .65s ease}
+    .fade-up.visible{opacity:1;transform:translateY(0)}
+    .fade-up:nth-child(2){transition-delay:.08s}
+    .fade-up:nth-child(3){transition-delay:.16s}
+    .fade-up:nth-child(4){transition-delay:.24s}
+
+    .mobile-menu-btn{display:none;background:none;border:none;color:var(--text);padding:5px}
+    .mobile-menu-btn svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round}
+    .mobile-nav{display:none;flex-direction:column;background:var(--white);border-top:1px solid rgba(0,0,0,.07);padding:20px 52px 28px;gap:0}
+    .mobile-nav.open{display:flex}
+    .mobile-nav a{font-size:15px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;color:var(--text);padding:14px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+
+    @media(max-width:1100px){.product-card{flex:0 0 calc(33% - 19px)}}
+    @media(max-width:860px){
+      .header-inner{padding:0 28px}
+      .hero{padding:60px 28px;min-height:auto}
+      .hero-inner{grid-template-columns:1fr;gap:44px}
+      .hero-visual{order:-1}
+      .blob-wrap{max-width:280px}
+      .container{padding:0 28px}
+      .story-inner{grid-template-columns:1fr}
+      .story-img{aspect-ratio:16/9}
+      .testimonials-grid{grid-template-columns:1fr;max-width:480px;margin:56px auto 0}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:44px}
+      footer{padding:64px 28px 36px}
+      .email-section{padding:80px 28px}
+      .mobile-nav{padding:20px 28px 28px}
+      .header-nav{display:none}
+      .mobile-menu-btn{display:flex}
+      .header-inner{grid-template-columns:auto 1fr auto}
+    }
+    @media(max-width:600px){
+      body{font-size:15.5px}
+      .product-card{flex:0 0 75vw;min-width:0}
+      .carousel-btn{display:none}
+      .hero-headline{font-size:2.3rem}
+      .footer-grid{grid-template-columns:1fr;gap:36px}
+      .footer-bottom{flex-direction:column;gap:8px;text-align:center}
+      .email-form{flex-direction:column}
+      .email-input{border-right:2px solid var(--text);border-bottom:none}
+    }
+  </style>
+</head>
+<body>
+
+<div id="splash">
+  <div class="splash-wordmark">Sew Sweet Minky</div>
+  <div class="splash-sub">Handcrafted with Love</div>
+  <div class="splash-bar"></div>
+</div>
+
+<div class="ann-bar">
+  Free shipping on orders over $75 &nbsp;·&nbsp;
+  <a href="#">New arrivals just dropped →</a>
+</div>
+
+<header class="site-header" id="header">
+  <div class="header-inner">
+    <a href="#" class="header-logo">Sew Sweet Minky</a>
+    <nav aria-label="Primary navigation">
+      <ul class="header-nav">
+        <li><a href="#products">Shop</a></li>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gift-guide">Gift Guide</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      </button>
+      <button class="icon-btn" id="cart-btn" aria-label="Cart (0 items)">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge" id="cart-badge" aria-live="polite">0</span>
+      </button>
+      <button class="mobile-menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="#products">Shop</a>
+    <a href="#collections">Collections</a>
+    <a href="#about">About</a>
+    <a href="#gift-guide">Gift Guide</a>
+  </nav>
+</header>
+
+<section class="hero" aria-label="Hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <span class="hero-eyebrow">Award-Winning Minky Blankets</span>
+      <h1 class="hero-headline">Impossibly Soft.<br><em>Endlessly Cozy.</em></h1>
+      <p class="hero-body">Handcrafted minky blankets made with love — for babies, kids, and anyone who deserves a little extra warmth.</p>
+      <div class="hero-ctas">
+        <a href="#products" class="btn btn-dark">Shop Blankets</a>
+        <a href="#collections" class="btn btn-ghost">See Collections</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="blob-wrap">
+        <div class="blob-bg"></div>
+        <div class="blob-mid">
+          <div class="blob-label">ultra-soft minky</div>
+          <div class="blob-line"></div>
+        </div>
+      </div>
+      <div class="float-tag"><span class="float-dot"></span><span>Handmade in the USA</span></div>
+      <div class="float-tag"><span class="float-dot"></span><span>Baby-safe fabrics</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="products-section" id="products" aria-label="Featured products">
+  <div class="container">
+    <div class="section-row fade-up">
+      <div>
+        <span class="section-eyebrow">Bestsellers</span>
+        <h2 class="section-heading">Our Favorites</h2>
+      </div>
+      <a href="#" class="view-all">View All</a>
+    </div>
+    <div class="carousel-wrapper">
+      <button class="carousel-btn carousel-btn-prev disabled" id="carousel-prev" aria-label="Scroll left">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="products-carousel" id="products-grid"></div>
+      <button class="carousel-btn carousel-btn-next" id="carousel-next" aria-label="Scroll right">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="story-section" id="about" aria-label="Brand story">
+  <div class="container">
+    <div class="story-inner">
+      <div class="story-img fade-up">Lifestyle Photo</div>
+      <div class="fade-up">
+        <span class="section-eyebrow">Our Story</span>
+        <h2 class="section-heading" style="margin-bottom:26px;">Made with Heart,<br>Sewn with Care</h2>
+        <p class="story-body-text">Every Sew Sweet Minky blanket begins with the softest, most luxurious minky fabric we can find — chosen because it's gentle on sensitive skin and built to last through countless washes and adventures.</p>
+        <p class="story-body-text">We cut, sew, and inspect each blanket by hand in our studio, because we believe the things we wrap our loved ones in should be made with as much love as possible.</p>
+        <a href="#" class="btn btn-dark" style="margin-top:32px;">Our Story</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials-section" aria-label="Customer reviews">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-eyebrow">Reviews</span>
+      <h2 class="section-heading">What Families Are Saying</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="t-card fade-up">
+        <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="t-quote">"My daughter won't sleep without hers. The softness is unlike anything I've felt — and it still looks brand new after a year of washing."</p>
+        <span class="t-author">— Sarah M., Verified Buyer</span>
+      </div>
+      <div class="t-card fade-up">
+        <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="t-quote">"I bought one as a baby shower gift and ended up ordering two more for myself. This is the blanket I didn't know I needed my whole life."</p>
+        <span class="t-author">— Jamie L., Verified Buyer</span>
+      </div>
+      <div class="t-card fade-up">
+        <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="t-quote">"The quality is exceptional. You can feel the craftsmanship the moment you open the package. This is a forever brand for our family."</p>
+        <span class="t-author">— Rachel K., Verified Buyer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="email-section" aria-label="Newsletter signup">
+  <span class="section-eyebrow">Stay Cozy</span>
+  <h2 class="section-heading">Join the Cozy Club</h2>
+  <p class="email-sub">Get 10% off your first order, plus early access to new collections.</p>
+  <form class="email-form" id="email-form">
+    <input type="email" class="email-input" id="email-input" placeholder="Your email address" aria-label="Email address" required>
+    <button type="submit" class="email-submit" id="email-submit">Subscribe</button>
+  </form>
+  <p class="email-note">No spam, ever. Unsubscribe anytime.</p>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <span class="footer-brand-logo">Sew Sweet Minky</span>
+      <p class="footer-tagline">Handcrafted minky blankets made with love, one stitch at a time.</p>
+      <div class="social-row">
+        <button class="social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></button>
+        <button class="social-btn" aria-label="Pinterest"><svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.236 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.598-.299-1.482c0-1.388.806-2.428 1.808-2.428.853 0 1.267.641 1.267 1.408 0 .858-.546 2.141-.828 3.329-.236.995.499 1.806 1.476 1.806 1.772 0 3.136-1.867 3.136-4.562 0-2.387-1.715-4.055-4.163-4.055-2.833 0-4.496 2.124-4.496 4.319 0 .855.33 1.771.74 2.271a.3.3 0 01.069.283c-.075.314-.243.995-.276 1.134-.044.183-.146.222-.336.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg></button>
+        <button class="social-btn" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></button>
+        <button class="social-btn" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg></button>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-heading">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#">All Blankets</a></li><li><a href="#">Baby Blankets</a></li>
+        <li><a href="#">Kids Blankets</a></li><li><a href="#">Adult Throws</a></li><li><a href="#">Gift Sets</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-heading">Help</div>
+      <ul class="footer-links">
+        <li><a href="#">FAQ</a></li><li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns</a></li><li><a href="#">Care Guide</a></li><li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-heading">Connect</div>
+      <ul class="footer-links">
+        <li><a href="#">Our Story</a></li><li><a href="#">Gift Guide</a></li>
+        <li><a href="#">Wholesale</a></li><li><a href="#">Blog</a></li><li><a href="#">Affiliates</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Sew Sweet Minky. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Service</span>
+  </div>
+</footer>
+
+<script>
+'use strict';
+const PRODUCTS=[
+  {name:'Rose Quartz',price:'$179.00',gradient:'linear-gradient(135deg,#fce8ef,#f9d6e4)'},
+  {name:'Lavender Dreams',price:'$179.00',gradient:'linear-gradient(135deg,#ede4f9,#d9ccf5)'},
+  {name:'Mint Meadow',price:'$179.00',gradient:'linear-gradient(135deg,#e4f4ef,#c8e8dc)'},
+  {name:'Cotton Cloud',price:'$164.00',gradient:'linear-gradient(135deg,#fff0f5,#fce8ef)'},
+  {name:'Peach Blossom',price:'$179.00',gradient:'linear-gradient(135deg,#fde8d8,#fce8ef)'},
+  {name:'Iris Whisper',price:'$164.00',gradient:'linear-gradient(135deg,#ede4f9,#e4f4ef)'},
+  {name:'Cream & Blush',price:'$179.00',gradient:'linear-gradient(135deg,#fdf6f0,#fce8ef)'},
+  {name:'Aurora Stripe',price:'$178.00',gradient:'linear-gradient(135deg,#fce8ef,#ede4f9 50%,#e4f4ef)'},
+];
+
+const grid=document.getElementById('products-grid');
+let cartCount=0;
+
+function makeProductCard(p,i){
+  const card=document.createElement('a');
+  card.className='product-card fade-up';
+  card.href='#';
+  const imgWrap=document.createElement('div');
+  imgWrap.className='product-img-wrap';
+  const img=document.createElement('div');
+  img.className='product-img';
+  img.style.background=p.gradient;
+  img.textContent=p.name;
+  const overlay=document.createElement('div');
+  overlay.className='product-overlay';
+  const qaBtn=document.createElement('button');
+  qaBtn.className='quick-add';
+  qaBtn.textContent='Quick Add';
+  qaBtn.addEventListener('click',addToCart);
+  overlay.appendChild(qaBtn);
+  imgWrap.appendChild(img);
+  imgWrap.appendChild(overlay);
+  const nameEl=document.createElement('div');
+  nameEl.className='product-name';
+  nameEl.textContent=p.name;
+  const priceEl=document.createElement('div');
+  priceEl.className='product-price';
+  priceEl.textContent=p.price;
+  card.appendChild(imgWrap);
+  card.appendChild(nameEl);
+  card.appendChild(priceEl);
+  return card;
+}
+PRODUCTS.forEach((p,i)=>grid.appendChild(makeProductCard(p,i)));
+
+const carousel=document.getElementById('products-grid');
+const btnPrev=document.getElementById('carousel-prev');
+const btnNext=document.getElementById('carousel-next');
+function updateCarouselBtns(){
+  btnPrev.classList.toggle('disabled',carousel.scrollLeft<=0);
+  btnNext.classList.toggle('disabled',carousel.scrollLeft+carousel.clientWidth>=carousel.scrollWidth-2);
+}
+btnPrev.addEventListener('click',()=>carousel.scrollBy({left:-320,behavior:'smooth'}));
+btnNext.addEventListener('click',()=>carousel.scrollBy({left:320,behavior:'smooth'}));
+carousel.addEventListener('scroll',updateCarouselBtns,{passive:true});
+
+let isDragging=false,startX,startScroll;
+carousel.addEventListener('mousedown',e=>{isDragging=true;startX=e.pageX-carousel.offsetLeft;startScroll=carousel.scrollLeft});
+window.addEventListener('mousemove',e=>{if(!isDragging)return;e.preventDefault();carousel.scrollLeft=startScroll-(e.pageX-carousel.offsetLeft-startX)});
+window.addEventListener('mouseup',()=>{isDragging=false});
+
+function addToCart(e){
+  e.stopPropagation();
+  cartCount++;
+  const badge=document.getElementById('cart-badge');
+  const cartBtn=document.getElementById('cart-btn');
+  badge.textContent=String(cartCount);
+  badge.classList.add('show');
+  cartBtn.setAttribute('aria-label','Cart ('+cartCount+' item'+(cartCount!==1?'s':'')+')');
+  cartBtn.style.transform='scale(1.3)';
+  setTimeout(()=>{cartBtn.style.transform=''},220);
+}
+
+const header=document.getElementById('header');
+window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>56),{passive:true});
+
+const menuBtn=document.getElementById('menu-btn');
+const mobileNav=document.getElementById('mobile-nav');
+menuBtn.addEventListener('click',()=>{
+  const isOpen=mobileNav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded',String(isOpen));
+});
+mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  mobileNav.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded','false');
+}));
+
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('splash').classList.add('hidden'),2200));
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}
+  });
+},{threshold:0.1,rootMargin:'0px 0px -36px 0px'});
+requestAnimationFrame(()=>document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el)));
+
+document.getElementById('email-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const input=document.getElementById('email-input');
+  const submit=document.getElementById('email-submit');
+  submit.textContent='Subscribed ✓';
+  submit.style.background='#4caf7d';
+  submit.style.borderColor='#4caf7d';
+  input.value='';
+  setTimeout(()=>{submit.textContent='Subscribe';submit.style.background='';submit.style.borderColor=''},3000);
+});
+</script>
+</body>
+</html>
